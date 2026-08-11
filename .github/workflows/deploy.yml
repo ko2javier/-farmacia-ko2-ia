@@ -27,4 +27,4 @@ jobs:
             OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
             INTERNAL_API_KEY=${{ secrets.INTERNAL_API_KEY }}
             ENVEOF
-            docker-compose up --build -d gpt
+            docker compose up --build -d gpt
