@@ -1,0 +1,30 @@
+name: Deploy to AWS
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ubuntu
+          key: ${{ secrets.DEPLOY_SSH_KEY }}
+          script: |
+            if [ -d ~/apps/gpt-micro/.git ]; then
+              cd ~/apps/gpt-micro
+              git pull
+            else
+              git clone -b master https://github.com/ko2javier/-farmacia-ko2-ia.git ~/apps/gpt-micro
+              cd ~/apps/gpt-micro
+            fi
+            cat > .env << 'ENVEOF'
+            OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}
+            INTERNAL_API_KEY=${{ secrets.INTERNAL_API_KEY }}
+            ENVEOF
+            docker-compose up --build -d gpt
