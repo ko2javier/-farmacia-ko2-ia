@@ -1,0 +1,15 @@
+services:
+  gpt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: fp_gpt
+    restart: unless-stopped
+    env_file:
+      - .env
+    networks:
+      - farmacia-ko2-network
+
+networks:
+  farmacia-ko2-network:
+    external: true

@@ -86,3 +86,7 @@ async def semantic_match(
         print("ERROR COMPLETO:")
         traceback.print_exc()
         raise HTTPException(status_code=500, detail=f"Error en el motor IA: {str(e)}")
+if __name__ == "__main__":
+    import uvicorn
+    # Como tu archivo se llama main.py, pones "main:app" directamente:
+    uvicorn.run("main:app", host="127.0.0.1", port=8000, reload=True)
