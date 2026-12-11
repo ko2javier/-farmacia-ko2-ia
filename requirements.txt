@@ -1,4 +1,6 @@
 fastapi
 uvicorn
 python-dotenv
-openai
+# ANTES (hasta el 11/12/2026): openai, sin versión. Un rebuild la subió de
+# 2.53.0 a 3.67.0 (versión mayor) sin pedirlo. Subirla a mano, probando antes.
+openai==3.67.0
