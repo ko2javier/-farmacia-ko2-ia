@@ -68,8 +68,14 @@ async def semantic_match(
         }}
         """
 
+        # ANTES (hasta el 11/12/2026) — OpenAI apaga gpt-4o-mini el 14/01/2027:
+        #     model="gpt-4o-mini",
+        # gpt-6-luna razona por defecto (effort "medium"): tarda más, cobra el
+        # razonamiento como tokens de salida y RECHAZA temperature=0.1 con un 400
+        # (medido el 11/12). Con reasoning_effort="none" no razona y la acepta.
         response = await client.chat.completions.create(
-            model="gpt-4o-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             response_format={"type": "json_object"},
             temperature=0.1,
             messages=[
